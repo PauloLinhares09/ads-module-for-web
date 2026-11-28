@@ -62,6 +62,16 @@ dist/catalog/
 
 **Sample interativo:** sirva `dist/` e abra `samples/catalog-showcase.html` (três botões → um tipo de mídia cada).
 
+## Documentação (`dist/documentation/`)
+
+| Arquivo | Uso |
+|---------|-----|
+| [QUICKSTART.md](dist/documentation/QUICKSTART.md) | Como embedar na LP |
+| [CONFIG-REFERENCE.md](dist/documentation/CONFIG-REFERENCE.md) | Parâmetros obrigatórios (`mediaType`, `mediaSrc`, `targetUrl`, `targetOpen`) |
+| [HOST-INTEGRATION.md](dist/documentation/HOST-INTEGRATION.md) | `postMessage` fechar + clique |
+
+**v1.1.0+:** botão CTA + clique na mídia → `targetUrl`. Padrão `targetOpen=same`; use `external` para Play/App Store.
+
 ## Wizard
 
 Abra `dist/tools/setup-wizard.html` no navegador (duplo clique ou servidor estático local). Ele gera o snippet completo.

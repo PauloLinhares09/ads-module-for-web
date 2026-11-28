@@ -59,6 +59,28 @@
     </fieldset>
 
     <fieldset>
+      <legend>Destino do clique (obrigatório)</legend>
+      <label for="targetUrl">URL ou path ao clicar no CTA / mídia</label>
+      <input type="text" id="targetUrl" name="targetUrl" value="https://play.google.com/store" required>
+      <p class="hint">Ex.: loja de app, Hotmart, ou <code>/oferta.html</code> no mesmo site</p>
+
+      <label for="targetOpen">Abrir link em</label>
+      <select id="targetOpen" name="targetOpen">
+        <option value="same" selected>Mesma página / mesma aba</option>
+        <option value="external">Nova aba (loja externa)</option>
+      </select>
+
+      <label for="ctaLabel">Texto do botão verde (CTA)</label>
+      <input type="text" id="ctaLabel" name="ctaLabel" value="Baixar app">
+
+      <label for="clickMedia">Clique na imagem/vídeo também abre o link?</label>
+      <select id="clickMedia" name="clickMedia">
+        <option value="true" selected>Sim</option>
+        <option value="false">Não — só o botão CTA</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
       <legend>Mídia principal</legend>
       <label for="mediaType">Tipo</label>
       <select id="mediaType" name="mediaType">
@@ -69,7 +91,7 @@
       </select>
 
       <label for="mediaSrc">Caminho ou URL da mídia (relativo à pasta do viewer)</label>
-      <input type="text" id="mediaSrc" name="mediaSrc" value="examples/media/placeholder-banner.svg" required>
+      <input type="text" id="mediaSrc" name="mediaSrc" value="catalog/banner/sample-banner.jpg" required>
       <p class="hint">Ex.: <code>assets/meu-banner.jpg</code> se o arquivo fica em <code>ads-module-for-web/assets/</code></p>
 
       <div class="row">
@@ -135,6 +157,10 @@
           'closeLabel=' + encodeURIComponent(data.closeLabel),
           'mediaType=' + encodeURIComponent(data.mediaType),
           'mediaSrc=' + encodeURIComponent(data.mediaSrc),
+          'targetUrl=' + encodeURIComponent(data.targetUrl),
+          'targetOpen=' + encodeURIComponent(data.targetOpen),
+          'ctaLabel=' + encodeURIComponent(data.ctaLabel),
+          'clickMedia=' + encodeURIComponent(data.clickMedia),
           'videoAutoplay=' + encodeURIComponent(data.videoAutoplay),
           'videoControls=' + encodeURIComponent(data.videoControls),
           'overlayColor=' + encodeURIComponent(data.overlayColor),
@@ -176,12 +202,16 @@
           '  ' + (data.buttonLabel || 'Ver oferta'),
           '</button>',
           '',
-          '<!-- Opcional: esconder iframe ao fechar -->',
+          '<!-- Listener: fechar + clique (loja / mesma página) -->',
           '<script>',
           'window.addEventListener("message",function(ev){',
-          'if(ev.data&&ev.data.type==="ads-module:closed"){',
-          'var el=document.getElementById("' + id + '");if(el)el.hidden=true;',
-          '}});',
+          'if(!ev.data||!ev.data.type)return;',
+          'var el=document.getElementById("' + id + '");',
+          'if(ev.data.type==="ads-module:closed"){if(el)el.hidden=true;}',
+          'if(ev.data.type==="ads-module:click"&&ev.data.url){',
+          'if(ev.data.targetOpen==="external")window.open(ev.data.url,"_blank","noopener,noreferrer");',
+          'else window.location.href=ev.data.url;}',
+          '});',
           '<' + '/script>'
         ].join('\n');
 

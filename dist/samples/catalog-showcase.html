@@ -58,7 +58,8 @@
     <p class="err" id="load-err" hidden></p>
     <footer>
       Índice: <a href="../catalog/manifest.json">catalog/manifest.json</a> ·
-      <a href="../catalog/README.md">README do catálogo</a>
+      <a href="../documentation/README.md">Documentação</a> ·
+      <a href="../catalog/README.md">Catálogo</a>
     </footer>
   </main>
 
@@ -83,6 +84,9 @@
           'closeAfter=' + CLOSE_AFTER,
           'mediaType=' + encodeURIComponent(item.mediaType),
           'mediaSrc=' + encodeURIComponent(item.mediaSrc),
+          'targetUrl=' + encodeURIComponent(item.targetUrl || ''),
+          'targetOpen=' + encodeURIComponent(item.targetOpen || 'same'),
+          'ctaLabel=' + encodeURIComponent(item.ctaLabel || 'Abrir'),
           'countdownLabel=' + encodeURIComponent('Fechar em {s} s'),
           'closeLabel=' + encodeURIComponent('Fechar'),
           'locale=pt'
@@ -125,8 +129,16 @@
         });
 
       window.addEventListener('message', function (ev) {
-        if (ev.data && ev.data.type === 'ads-module:closed') {
+        if (!ev.data || !ev.data.type) return;
+        if (ev.data.type === 'ads-module:closed') {
           iframe.hidden = true;
+        }
+        if (ev.data.type === 'ads-module:click' && ev.data.url) {
+          if (ev.data.targetOpen === 'external') {
+            window.open(ev.data.url, '_blank', 'noopener,noreferrer');
+          } else {
+            window.location.href = ev.data.url;
+          }
         }
       });
     })();

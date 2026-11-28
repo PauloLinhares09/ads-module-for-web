@@ -4,7 +4,7 @@ Pasta de **referência estática** (sem API). Cada subpasta guarda um tipo de m�
 
 ```text
 catalog/
-  manifest.json    # índice fixo — copie mediaSrc para o iframe
+  manifest.json    # índice fixo — copie mediaSrc, targetUrl, targetOpen para o iframe
   banner/          # imagens PNG / JPEG
   html/            # fragmentos HTML (same-origin no viewer)
   video/           # MP4 curto

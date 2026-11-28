@@ -50,7 +50,7 @@
     id="ena12h-promo-ad"
     class="ads-module-for-web"
     hidden
-    src="../viewer.html?closeAfter=30&amp;mediaType=image&amp;mediaSrc=examples/media/placeholder-banner.svg&amp;countdownLabel=Fechar%20em%20%7Bs%7D%20s&amp;closeLabel=Fechar&amp;closeStyle=both&amp;locale=pt"
+    src="../viewer.html?closeAfter=30&amp;mediaType=image&amp;mediaSrc=catalog/banner/sample-banner.jpg&amp;targetUrl=https%3A%2F%2Fwww.expertnoar12h.com.br&amp;targetOpen=external&amp;ctaLabel=Ir%20para%20o%20site&amp;countdownLabel=Fechar%20em%20%7Bs%7D%20s&amp;closeLabel=Fechar&amp;closeStyle=both&amp;locale=pt"
     title="Anúncio Expert no Ar 12H"
     allow="autoplay; fullscreen"
     sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
@@ -61,9 +61,17 @@
       document.getElementById('ena12h-promo-ad').hidden = false;
     });
     window.addEventListener('message', function (ev) {
-      if (ev.data && ev.data.type === 'ads-module:closed') {
+      if (!ev.data || !ev.data.type) return;
+      if (ev.data.type === 'ads-module:closed') {
         var el = document.getElementById('ena12h-promo-ad');
         if (el) el.hidden = true;
+      }
+      if (ev.data.type === 'ads-module:click' && ev.data.url) {
+        if (ev.data.targetOpen === 'external') {
+          window.open(ev.data.url, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = ev.data.url;
+        }
       }
     });
   </script>

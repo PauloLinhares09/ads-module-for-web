@@ -2,12 +2,14 @@
 (function () {
   'use strict';
 
-  var ADS_MODULE_VERSION = '1.0.0';
+  var ADS_MODULE_VERSION = '1.1.0';
 
   var STRINGS = {
     pt: {
       missingMedia: 'Configure mediaType e mediaSrc na URL.',
+      missingTarget: 'Configure targetUrl na URL (destino do clique).',
       invalidType: 'mediaType inválido.',
+      invalidTargetOpen: 'targetOpen deve ser same ou external.',
       htmlCors:
         'Não foi possível carregar HTML: use arquivo na mesma origem (mesmo domínio/pasta).',
       htmlFail: 'Falha ao carregar o HTML do anúncio.',
@@ -16,10 +18,14 @@
       closeReady: 'Você pode fechar agora.',
       closeAria: 'Fechar anúncio',
       unmute: 'Ativar som',
+      ctaDefault: 'Abrir',
+      stageClickAria: 'Abrir destino do anúncio',
     },
     en: {
       missingMedia: 'Set mediaType and mediaSrc in the URL.',
+      missingTarget: 'Set targetUrl in the URL (click destination).',
       invalidType: 'Invalid mediaType.',
+      invalidTargetOpen: 'targetOpen must be same or external.',
       htmlCors:
         'Could not load HTML: use a same-origin file (same site folder).',
       htmlFail: 'Failed to load ad HTML.',
@@ -28,6 +34,8 @@
       closeReady: 'You may close now.',
       closeAria: 'Close ad',
       unmute: 'Unmute',
+      ctaDefault: 'Open',
+      stageClickAria: 'Open ad destination',
     },
   };
 
@@ -49,6 +57,9 @@
     var closeStyle = (params.get('closeStyle') || 'both').toLowerCase();
     if (['x', 'label', 'both'].indexOf(closeStyle) === -1) closeStyle = 'both';
 
+    var targetOpen = (params.get('targetOpen') || 'same').toLowerCase();
+    if (['same', 'external'].indexOf(targetOpen) === -1) targetOpen = 'same';
+
     return {
       version: ADS_MODULE_VERSION,
       closeAfter: closeAfter,
@@ -58,6 +69,10 @@
       closeLabel: params.get('closeLabel') || 'Fechar',
       mediaType: (params.get('mediaType') || '').toLowerCase(),
       mediaSrc: params.get('mediaSrc') || '',
+      targetUrl: params.get('targetUrl') || '',
+      targetOpen: targetOpen,
+      ctaLabel: params.get('ctaLabel') || '',
+      clickMedia: parseBool(params.get('clickMedia'), true),
       videoAutoplay: parseBool(params.get('videoAutoplay'), true),
       videoControls: parseBool(params.get('videoControls'), false),
       overlayColor: params.get('overlayColor') || '#000000',
@@ -82,6 +97,89 @@
       return new URL(src, window.location.href).href;
     } catch (e) {
       return src;
+    }
+  }
+
+  function resolveTargetUrl(cfg) {
+    if (!cfg.targetUrl) return '';
+    try {
+      return new URL(cfg.targetUrl, window.location.href).href;
+    } catch (e) {
+      return cfg.targetUrl;
+    }
+  }
+
+  function postToParent(payload) {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(payload, '*');
+        return true;
+      }
+    } catch (e) {
+      /* ignore */
+    }
+    return false;
+  }
+
+  function navigateTarget(cfg) {
+    var url = resolveTargetUrl(cfg);
+    if (!url) return;
+
+    var sent = postToParent({
+      type: 'ads-module:click',
+      version: cfg.version,
+      url: url,
+      targetOpen: cfg.targetOpen,
+    });
+
+    if (sent) return;
+
+    if (cfg.targetOpen === 'external') {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    try {
+      if (window.top && window.top !== window) {
+        window.top.location.href = url;
+      } else {
+        window.location.href = url;
+      }
+    } catch (e) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  function wireCta(cfg, stage, errorEl) {
+    var ctaBtn = document.getElementById('ads-cta-btn');
+    if (ctaBtn) {
+      ctaBtn.textContent = cfg.ctaLabel || t(cfg, 'ctaDefault');
+      ctaBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        navigateTarget(cfg);
+      });
+    }
+
+    if (!cfg.targetUrl) {
+      showError(errorEl, t(cfg, 'missingTarget'));
+      if (ctaBtn) ctaBtn.disabled = true;
+      return;
+    }
+
+    if (cfg.clickMedia && stage) {
+      stage.classList.add('ads-stage--clickable');
+      stage.setAttribute('role', 'button');
+      stage.setAttribute('tabindex', '0');
+      stage.setAttribute('aria-label', t(cfg, 'stageClickAria'));
+      stage.addEventListener('click', function () {
+        navigateTarget(cfg);
+      });
+      stage.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          navigateTarget(cfg);
+        }
+      });
     }
   }
 
@@ -121,7 +219,8 @@
         video.addEventListener('play', function () {
           if (video.muted) unmuteBtn.hidden = false;
         });
-        unmuteBtn.addEventListener('click', function () {
+        unmuteBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
           video.muted = false;
           unmuteBtn.hidden = true;
         });
@@ -177,16 +276,10 @@
   }
 
   function postClosed(cfg) {
-    try {
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage(
-          { type: 'ads-module:closed', version: cfg.version },
-          '*'
-        );
-      }
-    } catch (e) {
-      /* ignore */
-    }
+    postToParent({
+      type: 'ads-module:closed',
+      version: cfg.version,
+    });
   }
 
   function startCountdown(cfg, elements) {
@@ -246,7 +339,6 @@
     document.documentElement.lang = cfg.locale === 'en' ? 'en' : 'pt-BR';
 
     var labelEl = document.getElementById('ads-close-label');
-    var xEl = document.getElementById('ads-close-x');
     if (labelEl) labelEl.textContent = cfg.closeLabel;
 
     closeWrap.classList.add('ads-close-style-' + cfg.closeStyle);
@@ -268,9 +360,14 @@
 
     if (!root || !stage || !closeBtn || !closeWrap) return;
 
+    if (['same', 'external'].indexOf(cfg.targetOpen) === -1) {
+      showError(errorEl, t(cfg, 'invalidTargetOpen'));
+    }
+
     root.hidden = false;
     applyChrome(cfg, root, closeWrap);
     renderMedia(cfg, stage, errorEl);
+    wireCta(cfg, stage, errorEl);
 
     closeBtn.addEventListener('click', function () {
       if (closeBtn.disabled) return;
