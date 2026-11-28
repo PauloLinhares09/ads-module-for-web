@@ -1,0 +1,27 @@
+{
+  "version": "1",
+  "description": "Banco hardcoded de criativos para Ads-module-for-web",
+  "items": [
+    {
+      "id": "banner-default",
+      "label": "Banner (JPEG)",
+      "mediaType": "image",
+      "mediaSrc": "catalog/banner/sample-banner.jpg",
+      "notes": "Também existe sample-banner.png na mesma pasta."
+    },
+    {
+      "id": "html-default",
+      "label": "HTML",
+      "mediaType": "html",
+      "mediaSrc": "catalog/html/sample-promo.html"
+    },
+    {
+      "id": "video-default",
+      "label": "Vídeo (MP4)",
+      "mediaType": "video",
+      "mediaSrc": "catalog/video/sample-ads-module.mp4",
+      "videoAutoplay": true,
+      "videoControls": false
+    }
+  ]
+}

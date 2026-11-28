@@ -31,3 +31,11 @@ Ao fechar, o viewer envia:
 ```
 
 Opcional no host — ver README.
+
+## Catálogo
+
+Paths prontos (relativos ao `viewer.html`):
+
+- `catalog/banner/sample-banner.jpg` — `mediaType=image`
+- `catalog/html/sample-promo.html` — `mediaType=html`
+- `catalog/video/sample-ads-module.mp4` — `mediaType=video`

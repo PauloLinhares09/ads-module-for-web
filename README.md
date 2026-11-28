@@ -48,6 +48,20 @@ Iframe fullscreen para páginas HTML estáticas. UX tipo **interstitial / reward
 </script>
 ```
 
+## Catálogo hardcoded (`dist/catalog/`)
+
+Criativos de exemplo versionados no próprio pacote (sem API):
+
+```text
+dist/catalog/
+  manifest.json
+  banner/sample-banner.jpg
+  html/sample-promo.html
+  video/sample-ads-module.mp4
+```
+
+**Sample interativo:** sirva `dist/` e abra `samples/catalog-showcase.html` (três botões → um tipo de mídia cada).
+
 ## Wizard
 
 Abra `dist/tools/setup-wizard.html` no navegador (duplo clique ou servidor estático local). Ele gera o snippet completo.
