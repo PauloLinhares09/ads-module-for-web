@@ -38,7 +38,8 @@ Sem estes campos o viewer mostra erro e desativa o CTA.
 
 | Parâmetro | Default | Descrição |
 |-----------|---------|-----------|
-| `videoAutoplay` | `true` | Autoplay mudo |
+| `videoAutoplay` | `true` | Autoplay |
+| `videoMuted` | `true` | `false` para vídeo com narração (ex. X-Loto VO) |
 | `videoControls` | `false` | Controles nativos |
 
 ## Aparência
