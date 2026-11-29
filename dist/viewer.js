@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var ADS_MODULE_VERSION = '1.1.0';
+  var ADS_MODULE_VERSION = '1.1.1';
 
   var STRINGS = {
     pt: {
@@ -74,6 +74,7 @@
       ctaLabel: params.get('ctaLabel') || '',
       clickMedia: parseBool(params.get('clickMedia'), true),
       videoAutoplay: parseBool(params.get('videoAutoplay'), true),
+      videoMuted: parseBool(params.get('videoMuted'), true),
       videoControls: parseBool(params.get('videoControls'), false),
       overlayColor: params.get('overlayColor') || '#000000',
       locale: locale,
@@ -208,13 +209,13 @@
       video.controls = cfg.videoControls;
       if (cfg.videoAutoplay) {
         video.autoplay = true;
-        video.muted = true;
-        video.defaultMuted = true;
       }
+      video.muted = cfg.videoMuted;
+      video.defaultMuted = cfg.videoMuted;
       stage.appendChild(video);
 
       var unmuteBtn = document.getElementById('ads-unmute');
-      if (unmuteBtn && cfg.videoAutoplay) {
+      if (unmuteBtn && cfg.videoAutoplay && cfg.videoMuted) {
         unmuteBtn.textContent = t(cfg, 'unmute');
         video.addEventListener('play', function () {
           if (video.muted) unmuteBtn.hidden = false;

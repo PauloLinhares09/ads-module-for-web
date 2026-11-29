@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XLoto — Ads-module (banner + VO Francisca)</title>
+  <link rel="stylesheet" href="../host-snippet.css">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem 1rem 3rem; background: #0a1628; color: #e8eef5; }
+    main { max-width: 28rem; margin: 0 auto; }
+    h1 { font-size: 1.25rem; }
+    p { color: #b0bec5; font-size: 0.95rem; }
+    button { width: 100%; margin-top: 0.75rem; padding: 0.85rem; font: inherit; border: 0; border-radius: 8px;
+      background: #00c853; color: #003d14; font-weight: 600; cursor: pointer; min-height: 48px; }
+    .meta { font-size: 0.8rem; margin-top: 1.5rem; }
+    .meta a { color: #64b5f6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>X-Loto · Google Play</h1>
+    <p>Interstitial com vídeo (banner animado + narração Francisca). Countdown 15s. CTA abre a Play Store.</p>
+    <button type="button" id="btn-open">Ver anúncio X-Loto</button>
+    <p class="meta">Criativo: Nexcreation <code>nxc-2026-0036</code> · <a href="../catalog/xloto/README.md">catalog/xloto</a></p>
+  </main>
+
+  <iframe
+    id="xloto-ad"
+    class="ads-module-for-web"
+    hidden
+    title="Anúncio X-Loto"
+    allow="autoplay; fullscreen"
+    sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+  ></iframe>
+
+  <script>
+    var PLAY =
+      'https://play.google.com/store/apps/details?id=com.packapps.xloto';
+    var src =
+      '../viewer.html?' +
+      [
+        'closeAfter=15',
+        'mediaType=video',
+        'mediaSrc=' + encodeURIComponent('catalog/xloto/xloto-play-banner-with-vo.mp4'),
+        'targetUrl=' + encodeURIComponent(PLAY),
+        'targetOpen=external',
+        'ctaLabel=' + encodeURIComponent('Baixar no Google Play'),
+        'videoAutoplay=true',
+        'videoMuted=false',
+        'videoControls=false',
+        'countdownLabel=' + encodeURIComponent('Fechar em {s} s'),
+        'closeLabel=Fechar',
+        'locale=pt'
+      ].join('&');
+
+    document.getElementById('btn-open').addEventListener('click', function () {
+      var f = document.getElementById('xloto-ad');
+      f.src = src;
+      f.hidden = false;
+    });
+
+    window.addEventListener('message', function (ev) {
+      if (!ev.data || !ev.data.type) return;
+      var f = document.getElementById('xloto-ad');
+      if (ev.data.type === 'ads-module:closed') f.hidden = true;
+      if (ev.data.type === 'ads-module:click' && ev.data.url) {
+        if (ev.data.targetOpen === 'external') window.open(ev.data.url, '_blank', 'noopener,noreferrer');
+        else window.location.href = ev.data.url;
+      }
+    });
+  </script>
+</body>
+</html>

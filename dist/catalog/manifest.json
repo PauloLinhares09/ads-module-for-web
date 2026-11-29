@@ -22,6 +22,30 @@
       "ctaLabel": "Ver documentação"
     },
     {
+      "id": "xloto-play-vo",
+      "label": "X-Loto Play (vídeo + VO Francisca)",
+      "mediaType": "video",
+      "mediaSrc": "catalog/xloto/xloto-play-banner-with-vo.mp4",
+      "targetUrl": "https://play.google.com/store/apps/details?id=com.packapps.xloto",
+      "targetOpen": "external",
+      "ctaLabel": "Baixar no Google Play",
+      "videoAutoplay": true,
+      "videoMuted": false,
+      "videoControls": false,
+      "closeAfter": 15,
+      "notes": "Nexcreation nxc-2026-0036 · banner 16x9 animado + edge TTS"
+    },
+    {
+      "id": "xloto-play-static",
+      "label": "X-Loto Play (banner estático)",
+      "mediaType": "image",
+      "mediaSrc": "catalog/xloto/xloto-play-banner-module-800x450.jpg",
+      "targetUrl": "https://play.google.com/store/apps/details?id=com.packapps.xloto",
+      "targetOpen": "external",
+      "ctaLabel": "Baixar no Google Play",
+      "closeAfter": 15
+    },
+    {
       "id": "video-default",
       "label": "Vídeo (MP4)",
       "mediaType": "video",

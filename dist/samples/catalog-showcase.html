@@ -93,7 +93,11 @@
         ];
         if (item.mediaType === 'video') {
           q.push('videoAutoplay=' + (item.videoAutoplay !== false));
+          q.push('videoMuted=' + (item.videoMuted !== false));
           q.push('videoControls=' + !!item.videoControls);
+        }
+        if (item.closeAfter != null) {
+          q[0] = 'closeAfter=' + item.closeAfter;
         }
         return '../viewer.html?' + q.join('&');
       }
