@@ -7,6 +7,7 @@ Pacote de embed **iframe-only** para anúncios fullscreen com countdown e destin
 | [QUICKSTART.md](QUICKSTART.md) | Instalar na sua página HTML em 5 passos |
 | [CONFIG-REFERENCE.md](CONFIG-REFERENCE.md) | Parâmetros obrigatórios e opcionais |
 | [HOST-INTEGRATION.md](HOST-INTEGRATION.md) | `postMessage` (fechar, clique), sandbox |
+| [AD-PROFILES.md](AD-PROFILES.md) | Perfis `narrated-video`, GIF, banner estático |
 
 Outros recursos:
 

@@ -80,9 +80,15 @@
       var errEl = document.getElementById('load-err');
 
       function viewerUrl(item) {
-        var q = [
-          'closeAfter=' + CLOSE_AFTER,
-          'mediaType=' + encodeURIComponent(item.mediaType),
+        var q = [];
+        if (item.adProfile) {
+          q.push('adProfile=' + encodeURIComponent(item.adProfile));
+        }
+        q.push('closeAfter=' + (item.closeAfter != null ? item.closeAfter : CLOSE_AFTER));
+        if (item.mediaType && (!item.adProfile || item.adProfile === 'static-banner')) {
+          q.push('mediaType=' + encodeURIComponent(item.mediaType));
+        }
+        q.push(
           'mediaSrc=' + encodeURIComponent(item.mediaSrc),
           'targetUrl=' + encodeURIComponent(item.targetUrl || ''),
           'targetOpen=' + encodeURIComponent(item.targetOpen || 'same'),
@@ -90,14 +96,17 @@
           'countdownLabel=' + encodeURIComponent('Fechar em {s} s'),
           'closeLabel=' + encodeURIComponent('Fechar'),
           'locale=pt'
-        ];
+        );
         if (item.mediaType === 'video') {
-          q.push('videoAutoplay=' + (item.videoAutoplay !== false));
-          q.push('videoMuted=' + (item.videoMuted !== false));
-          q.push('videoControls=' + !!item.videoControls);
-        }
-        if (item.closeAfter != null) {
-          q[0] = 'closeAfter=' + item.closeAfter;
+          if (item.videoAutoplay != null) {
+            q.push('videoAutoplay=' + item.videoAutoplay);
+          }
+          if (item.videoMuted != null) {
+            q.push('videoMuted=' + item.videoMuted);
+          }
+          if (item.videoControls != null) {
+            q.push('videoControls=' + !!item.videoControls);
+          }
         }
         return '../viewer.html?' + q.join('&');
       }

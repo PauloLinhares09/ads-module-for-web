@@ -1,5 +1,12 @@
 # Releases
 
+## v1.1.2 — 2026-11-29
+
+- **`adProfile`**: `narrated-video`, `silent-video`, `animated-banner`, `static-banner`
+- Query params override profile defaults; `videoLoop` for silent loops
+- Docs: `documentation/AD-PROFILES.md`; wizard profile selector
+- XLoto catalog: VO MP4 + animated GIF entries; demo uses `adProfile=narrated-video`
+
 ## v1.1.0 — 2026-11-29
 
 - Catálogo hardcoded (`catalog/`) com banner JPEG, HTML e vídeo MP4

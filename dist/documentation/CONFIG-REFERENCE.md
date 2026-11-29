@@ -6,6 +6,17 @@ Todos os parâmetros vão na URL do iframe:
 
 Valores com espaços ou `&` devem usar `encodeURIComponent`.
 
+## Perfis (`adProfile`)
+
+Atalho com defaults; parâmetros na URL **sobrescrevem** o perfil. Ver [AD-PROFILES.md](AD-PROFILES.md).
+
+| `adProfile` | Resumo |
+|-------------|--------|
+| `narrated-video` | Autoplay **com som**, CTA externo, 15s |
+| `silent-video` | Autoplay mudo + loop |
+| `animated-banner` | `image` (GIF), 15s |
+| `static-banner` | `image` estático |
+
 ## Obrigatórios
 
 Sem estes campos o viewer mostra erro e desativa o CTA.
@@ -41,6 +52,7 @@ Sem estes campos o viewer mostra erro e desativa o CTA.
 | `videoAutoplay` | `true` | Autoplay |
 | `videoMuted` | `true` | `false` para vídeo com narração (ex. X-Loto VO) |
 | `videoControls` | `false` | Controles nativos |
+| `videoLoop` | `false` | Loop do vídeo (`true` em `silent-video`) |
 
 ## Aparência
 
