@@ -82,6 +82,16 @@
 
     <fieldset>
       <legend>Mídia principal</legend>
+      <label for="adProfile">Perfil (opcional — preenche defaults de autoplay / som)</label>
+      <select id="adProfile" name="adProfile">
+        <option value="" selected>Manual (sem perfil)</option>
+        <option value="narrated-video">Vídeo com narração (autoplay + som)</option>
+        <option value="silent-video">Vídeo mudo em loop</option>
+        <option value="animated-banner">GIF / banner animado</option>
+        <option value="static-banner">Banner estático</option>
+      </select>
+      <p class="hint">Ver <code>documentation/AD-PROFILES.md</code>. Com perfil, pode omitir vários campos na URL.</p>
+
       <label for="mediaType">Tipo</label>
       <select id="mediaType" name="mediaType">
         <option value="image" selected>Imagem (banner)</option>
@@ -105,6 +115,12 @@
           <select id="videoControls" name="videoControls">
             <option value="false" selected>Não</option>
             <option value="true">Sim</option>
+          </select>
+        </label>
+        <label for="videoMuted">Vídeo — mudo?
+          <select id="videoMuted" name="videoMuted">
+            <option value="true" selected>Sim (padrão)</option>
+            <option value="false">Não — narração / áudio</option>
           </select>
         </label>
       </div>
@@ -149,7 +165,11 @@
       var pre = document.getElementById('snippet');
 
       function buildQuery(data) {
-        var parts = [
+        var parts = [];
+        if (data.adProfile) {
+          parts.push('adProfile=' + encodeURIComponent(data.adProfile));
+        }
+        parts = parts.concat([
           'closeAfter=' + encodeURIComponent(data.closeAfter),
           'showCountdown=' + encodeURIComponent(data.showCountdown),
           'countdownLabel=' + encodeURIComponent(data.countdownLabel),
@@ -162,11 +182,29 @@
           'ctaLabel=' + encodeURIComponent(data.ctaLabel),
           'clickMedia=' + encodeURIComponent(data.clickMedia),
           'videoAutoplay=' + encodeURIComponent(data.videoAutoplay),
+          'videoMuted=' + encodeURIComponent(data.videoMuted || 'true'),
           'videoControls=' + encodeURIComponent(data.videoControls),
           'overlayColor=' + encodeURIComponent(data.overlayColor),
           'locale=' + encodeURIComponent(data.locale)
-        ];
+        ]);
         return parts.join('&');
+      }
+
+      document.getElementById('adProfile').addEventListener('change', function (ev) {
+        var p = ev.target.value;
+        var mt = document.getElementById('mediaType');
+        var vm = document.getElementById('videoMuted');
+        if (p === 'narrated-video') {
+          mt.value = 'video';
+          vm.value = 'false';
+          document.getElementById('targetOpen').value = 'external';
+          document.getElementById('closeAfter').value = '15';
+        } else if (p === 'silent-video') {
+          mt.value = 'video';
+          vm.value = 'true';
+        } else if (p === 'animated-banner' || p === 'static-banner') {
+          mt.value = 'image';
+        }
       }
 
       function cssPath(viewerPath) {
